@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient( gold, chartreuse);
+    }
+    .cols {
+      display: flex;
+    }
+    table {
+      border-collapse: collapse;
+      border: 1px solid #333;
+      width:  auto!important;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-top: 20px;
+      background-color: goldenrod;
+    }
+
+    th,
+    td {
+      border: 1px solid #333;
+      padding: 6px;
+      text-align: center;
+     
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Arithmetic Table</h1>
+  <div class="cols">
+   <input type="number" placeholder="First Number" id="numOne">
+  <input type="number" placeholder="Second Number" id="numTwo">
+  <button onclick="calculate()">show table</button> 
+  </div>
+  
+  <div id="show"></div>
+</body>
+<script>
+
+
+  const calculate = () => {
+    const firstValue = Number(document.getElementById('numOne').value)
+    const secondValue = Number(document.getElementById('numTwo').value)
+    let table = `<table>`;
+    if (firstValue == '' || secondValue == '') {
+      alert('empty')
+    } else {
+      if (firstValue < 1 || secondValue < 1) {
+        console.log('number cannot be a negative integer');
+      } else {
+        for (i = 1; i <= firstValue; i++) {
+          table += `<tr>`
+          for (j = 1; j <= secondValue; j++) {
+            const answer = `${i}x ${j} = ${i * j}`
+            table += `<td> ${answer} </td>`
+            // console.log(answer);
+            // show.innerHTML += `${answer}`
+
+          }
+          table += `</tr>`
+        }
+        table += `</table>`
+      }
+      show.innerHTML = table;
+    }
+  }
+</script>
+
+</html>
